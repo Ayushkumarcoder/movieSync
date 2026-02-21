@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-bg-base text-text-primary;
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-bg-border rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-text-muted;
+    }
+}
+
+@layer components {
+
+    /* Glass card */
+    .card {
+        @apply bg-bg-card border border-bg-border rounded-lg;
+    }
+
+    /* Severity color classes */
+    .sev-critical {
+        @apply text-critical;
+    }
+
+    .sev-warning {
+        @apply text-warning;
+    }
+
+    .sev-info {
+        @apply text-info;
+    }
+
+    .sev-success {
+        @apply text-success;
+    }
+
+    /* Badge base */
+    .badge {
+        @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border;
+    }
+
+    .badge-critical {
+        @apply bg-red-500/10 text-red-400 border-red-500/20;
+    }
+
+    .badge-warning {
+        @apply bg-amber-500/10 text-amber-400 border-amber-500/20;
+    }
+
+    .badge-info {
+        @apply bg-blue-500/10 text-blue-400 border-blue-500/20;
+    }
+
+    .badge-success {
+        @apply bg-emerald-500/10 text-emerald-400 border-emerald-500/20;
+    }
+
+    .badge-muted {
+        @apply bg-gray-500/10 text-gray-400 border-gray-500/20;
+    }
+
+    .badge-escalated {
+        @apply bg-red-500/10 text-red-400 border-red-500/20;
+    }
+
+    .badge-pending {
+        @apply bg-blue-500/10 text-blue-400 border-blue-500/20;
+    }
+
+    .badge-review {
+        @apply bg-amber-500/10 text-amber-400 border-amber-500/20;
+    }
+
+    /* Monospace utility */
+    .mono {
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Live pulse dot */
+    .live-dot {
+        @apply w-1.5 h-1.5 rounded-full bg-emerald-400;
+        animation: livePulse 1.5s infinite;
+    }
+
+    /* Skeleton shimmer */
+    .skeleton {
+        @apply bg-bg-border rounded;
+        background: linear-gradient(90deg, #1E3A5F 25%, #243d60 50%, #1E3A5F 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+}
+
+/* Custom animations */
+@keyframes livePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4);
+    }
+
+    50% {
+        opacity: 0.7;
+        box-shadow: 0 0 0 4px rgba(52, 211, 153, 0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes alertPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+}
+
+.alert-pulse {
+    animation: alertPulse 1.5s infinite;
+}
